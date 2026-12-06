@@ -38,6 +38,10 @@ Le categorie si riconoscono da parole chiave nell'oggetto e nel primo messaggio 
 
 Gli esempi "Dai ticket reali" in `guide.js` sono scritti a mano e anonimizzati. Non copiare mai nella guida nomi, email, IP o testi completi dei clienti.
 
+## Sito pubblicato adesso
+
+GitHub Pages pubblica il branch `main` (cartella principale) su https://carl-opensource.github.io/supporto/ a ogni push. I percorsi di CSS, JS e font sono relativi, così il sito funziona sia in una sottocartella sia su un dominio proprio. `.nojekyll` fa servire i file così come sono. GitHub Pages ignora `_headers`.
+
 ## Deploy su supporto.carlhost.com
 
 La guida contiene procedure interne: va pubblicata **solo dietro accesso protetto**.
