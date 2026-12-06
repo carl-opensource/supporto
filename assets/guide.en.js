@@ -45,6 +45,13 @@ window.GUIDE_EN = {
       'A VPS is ready after the customer completes its setup in the client area.',
       'We may ask for identity or billing confirmation before activating an unusual order.',
     ] },
+    { h: 'Right now (updated 06/12/2026)', items: [
+      'All HDD services (VPS Storage) end on 2 January 2027. Announced by email on 6 December.',
+      'There is no other HDD node: no migrations or volume replacements. Until 2 January the service works and the data is not touched; after that it is deleted and cannot be recovered.',
+      'Services renewing on 2 January simply do not renew: no further charges. Days paid after 2 January go to the account as credit. Cash refunds: no, decided by the owner.',
+      'HDD2 node: it was overloaded (RAM full, disks at their limit). RAM upgrade done on 5 December evening; NVMe cache tested and removed on 6 December morning; storage incident on 6 December 7:30–9:30.',
+      'Outages and maintenance are on status.carlhost.com: check it before replying and put it in the reply.',
+    ] },
   ],
 
   nodes: {
@@ -115,7 +122,7 @@ window.GUIDE_EN = {
       steps: [
         'Reply at once: "we are checking, I will update you by [time]".',
         'Check that the service is not suspended (unpaid invoice, abuse): if it is, go to the right case.',
-        'See whether there is maintenance or an incident on the node (node status, announcements, internal chat).',
+        'Check status.carlhost.com and the announcements: is there maintenance or an incident on the node? If so, reply with the link and a time, not just the link.',
         'Open the service in the virtualization panel: status, latest tasks (e.g. "Boot" failing after a few seconds), disk usage.',
         'Try to start it yourself. If the task still fails, check the node (storage, free RAM, logs) or call whoever runs the servers.',
         'When it is back online, write the cause in one sentence and what we did. If it was our fault, remind them they can ask for the SLA credit.',
@@ -126,7 +133,7 @@ window.GUIDE_EN = {
         'Letting the customer reinstall the system during maintenance: they lose data for nothing.',
         'Replying "we have no problem in that node" before really checking.',
       ],
-      case: { fact: 'December 2026: after maintenance on a storage node several VPS would not boot ("Boot" failing in 5–6 seconds). Several tickets arrived for the same problem, one with High priority.', lesson: 'When a node has a problem, reply to everyone with the same clear message and a time, and merge duplicate tickets.' },
+      case: { fact: '5–6 December 2026: maintenance on the HDD2 node was closed on the evening of the 5th with "All VPS are back online", but several VPS stayed stopped or failed "Boot" in 5–6 seconds. About ten tickets in a few hours; some only got "please read status.carlhost.com" or "we\'ll check during today". The stuck VPS were moved to a new node ("online in 15 minutes").', lesson: 'Before announcing "all online" check the VPS one by one. Reply to tickets with cause, what you are doing and a time: the status page link alone is not enough.' },
       next: [{ label: 'Online but very slow' }, { label: 'Asks for compensation for the outage' }],
     },
 
@@ -175,7 +182,7 @@ window.GUIDE_EN = {
         'Check the node: load, RAID/array status, internal operations in progress (rebuild, cache, maintenance).',
         'Compare with the plan limits: on shared HDD volumes 40 MB/s and 100 IOPS sustained, with bursts up to 80 MB/s and 200 IOPS. These are maximums, not guaranteed values.',
         'If the node had an incident, say so with time and cause: XFS errors and "rcu stall" inside the VPS are often I/O paused on the host.',
-        'If performance stays below the limits for days, hand the case to whoever runs storage and consider moving to another node.',
+        'If performance stays below the limits, hand the case to whoever runs storage. No moves for HDD volumes: there is no other HDD node and the service ends on 2 January 2027. Remind them and suggest a backup.',
         'Get back to the customer with an update by the promised time, even if it is not solved yet.',
       ],
       avoid: [
@@ -183,7 +190,7 @@ window.GUIDE_EN = {
         'Promising speeds the plan does not guarantee.',
         'Closing the ticket while the customer is still sending tests.',
       ],
-      case: { fact: 'November–December 2026: after maintenance on the HDD nodes dozens of tickets arrived about slow disks (a few MB/s, writes that never finish). An NVMe cache tried on the array did not work and was removed.', lesson: 'With many customers on the same node, a clear announcement and a shared reply prevent dozens of tickets.' },
+      case: { fact: 'December 2026, HDD2 node: RAM full and swapping, both disks at about 180 IOPS each at 80–99% utilisation. RAM upgrade on 5 December evening, NVMe cache tested and removed on the 6th in the morning, storage incident on the 6th from 7:30 to 9:30. The best replies of 5–6 December explained the node with numbers and times, answered every question of the customer and gave the fio command to repeat the test.', lesson: 'With many customers on the same node, explain what is happening on the node with numbers and times: technical customers calm down when they see data.' },
       next: [{ label: 'Asks for compensation' }, { label: 'Wants a refund' }],
     },
 
@@ -295,7 +302,7 @@ window.GUIDE_EN = {
       text: 'Check in WHMCS the date and time of the payment and the order date. The rules are in Terms §12 and §13.',
       options: [
         { label: 'Paid less than 24 hours ago', hint: 'Refund always possible' },
-        { label: 'We are ending the service', hint: 'Product discontinued, node closed' },
+        { label: 'We are ending the service', hint: 'HDD services end on 2/1/2027' },
         { label: 'EU consumer within 14 days', hint: 'Withdrawal: pro rata' },
         { label: 'Over 24 hours, no exception', hint: 'Not entitled to a refund' },
       ],
@@ -313,18 +320,20 @@ window.GUIDE_EN = {
     },
     'rimb-chiuso': {
       kicker: 'Refund · service ended by us', title: 'We are ending the service',
-      text: 'Terms §13: if we end a service for reasons that do not depend on the customer, the unused part of the period goes to the account as credit. It is not a favour: it is their right.',
+      text: 'Current case: all HDD services (VPS Storage) end on 2 January 2027 (email of 6 December). Terms §13: if we end a service, the unused part of the period goes to the account as credit. The owner decided: credit yes, cash refunds no.',
       steps: [
-        'Count the unused days from the closing date to the end of the paid period.',
-        'Add the amount as credit (Clients › Add Credit) with a clear description.',
-        'Suggest an equivalent service to use the credit on, if there is one.',
-        'If the customer wants money back instead of credit, or quotes consumer law, hand the case to the owner: do not say no on your own.',
+        'Check the service\'s next due date. If it is 2 January, the service simply does not renew: no charge, nothing to credit.',
+        'If the due date is after 2 January, count the days from 2 January to the due date and add them as credit (Clients › Add Credit) with the description "HDD closure 02/01/2027".',
+        'Remember: until 2 January the service works and we do not touch the data; after that it is deleted and cannot be recovered. No migrations: there is no other HDD node.',
+        'Suggest a backup before 2 January and, if they need space, the VPS plans on carlhost.com/vps (or a dedicated server for guaranteed performance).',
+        'If the customer wants money back, quotes withdrawal or consumer law, or threatens a chargeback: hand the case to the owner and do not reply on your own.',
       ],
       avoid: [
-        'Replying "not possible, you agreed to this at the time of purchase" when we are the ones ending the service: it goes against our own Terms.',
-        'Closing the ticket right after the no.',
+        'Replying only "not possible, you agreed to this at the time of purchase": always say what they get (the credit) and quote section 13 of the Terms.',
+        'Threats like "any further tickets will be ignored", "legal action" or "we will suspend your account": only the owner decides and writes those.',
+        'Promising migrations or extensions after 2 January.',
       ],
-      case: { fact: 'December 2026: after a VPS Storage plan was discontinued, several customers were told a refund was "not possible" and the ticket was closed. One customer reopened quoting the Terms and the date they were updated.', lesson: 'When we end a service, the pro rata credit must be given at once and to everyone, before they ask.' },
+      case: { fact: '6 December 2026: after the email about the end of HDD services, many refund requests arrived. Replies that explained the date, backup, credit for the remaining days and alternatives closed the case; curt ones ("refund not possible, further tickets will be ignored") led to new, longer tickets with chargeback threats.', lesson: 'Same decision, different tone: explain what the customer gets and leave the hard replies to the owner.' },
       next: [{ label: 'The customer threatens chargebacks or reviews' }],
     },
     'rimb-recesso': {
@@ -462,7 +471,7 @@ window.GUIDE_EN = {
         'Replying in the heat of the moment, or answering each customer message with a harsher one.',
         'Arguing in the ticket about who is right: bring facts and rules.',
       ],
-      case: { fact: 'A customer who had been told "not possible; you agreed to this at the time of purchase. Any further waste of time will not receive a response" opened a new long ticket quoting the Terms and the date they were updated.', lesson: 'A polite reply with the right rule closes the case; a curt reply reopens it, bigger.' },
+      case: { fact: '6 December 2026: an HDD customer who had been told "not possible; you agreed to this at the time of purchase. Any further waste of time will not receive a response" opened a new ticket with a day-by-day timeline of the outages, the Terms quoted and the question "how many days was it actually usable?". Others threatened chargebacks.', lesson: 'A polite reply with the right rule closes the case; a curt reply reopens it, bigger. Replies to threats and chargebacks are given by the owner.' },
       next: [{ label: 'It is a service we are ending' }, { label: 'Refund not due' }],
     },
   },

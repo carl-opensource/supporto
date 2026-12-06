@@ -66,6 +66,13 @@ window.GUIDE = {
       'Una VPS è pronta dopo che il cliente completa la configurazione nell\'area clienti.',
       'Possiamo chiedere conferma di identità o dati di fatturazione prima di attivare un ordine insolito.',
     ] },
+    { h: 'In corso adesso (aggiornato al 06/12/2026)', items: [
+      'Tutti i servizi su HDD (VPS Storage) chiudono il 2 gennaio 2027. Annunciato via email il 6 dicembre.',
+      'Non c\'è un altro nodo HDD: niente migrazioni né sostituzioni del volume. Fino al 2 gennaio il servizio funziona e i dati non vengono toccati; dopo sono cancellati e non recuperabili.',
+      'Chi rinnova il 2 gennaio semplicemente non rinnova: nessun altro addebito. I giorni pagati dopo il 2 gennaio vanno come credito sull\'account. Rimborsi in denaro: no, lo ha deciso il titolare.',
+      'Nodo HDD2: era sovraccarico (RAM piena, dischi al limite). Upgrade RAM fatto il 5 dicembre sera; cache NVMe provata e tolta il 6 dicembre mattina; incidente storage il 6 dicembre 7:30–9:30.',
+      'Disservizi e manutenzioni sono su status.carlhost.com: guardala prima di rispondere e mettila nella risposta.',
+    ] },
   ],
 
   nodes: {
@@ -144,7 +151,7 @@ window.GUIDE = {
       steps: [
         'Rispondi subito: "stiamo controllando, ti aggiorno entro [ora]".',
         'Controlla che il servizio non sia sospeso (fattura non pagata, abuso): se lo è, passa al caso giusto.',
-        'Guarda se c\'è una manutenzione o un incidente in corso sul nodo (stato dei nodi, annunci, chat interna).',
+        'Guarda status.carlhost.com e gli annunci: c\'è una manutenzione o un incidente sul nodo? Se sì, rispondi con il link e un orario, non solo con il link.',
         'Apri il servizio nel pannello di virtualizzazione: stato, ultimi task (es. "Boot" fallito dopo pochi secondi), uso del disco.',
         'Prova ad avviarlo tu. Se il task fallisce ancora, controlla il nodo (storage, RAM libera, log) o chiama chi gestisce i server.',
         'Quando torna online, scrivi la causa in una frase e cosa abbiamo fatto. Se è colpa nostra, ricorda che può chiedere il credito SLA.',
@@ -160,7 +167,7 @@ window.GUIDE = {
         'Lasciare che il cliente reinstalli il sistema durante una manutenzione: perde i dati per niente.',
         'Rispondere "we have no problem in that node" prima di aver controllato davvero.',
       ],
-      case: { fact: 'Dicembre 2026: dopo la manutenzione di un nodo storage diverse VPS non si avviavano ("Boot" fallito in 5–6 secondi). Sono arrivati più ticket per lo stesso problema, uno con priorità High.', lesson: 'Quando un nodo ha un problema, rispondi a tutti con lo stesso messaggio chiaro e un orario, e unisci i ticket doppi.' },
+      case: { fact: '5–6 dicembre 2026: la manutenzione del nodo HDD2 è stata chiusa la sera del 5 con "All VPS are back online", ma diverse VPS restavano spente o fallivano il "Boot" in 5–6 secondi. Una decina di ticket in poche ore; alcuni hanno ricevuto solo "please read status.carlhost.com" o "we\'ll check during today". Le VPS bloccate sono state spostate su un nodo nuovo ("in 15 minuti sei online").', lesson: 'Prima di annunciare "tutto online" controlla le VPS una per una. Ai ticket rispondi con causa, cosa fai e un orario: il link alla status page da solo non basta.' },
       next: [{ to: 'lento', label: 'È online ma lentissimo' }, { to: 'compenso', label: 'Chiede un compenso per il disservizio' }],
     },
 
@@ -221,19 +228,19 @@ window.GUIDE = {
         'Controlla il nodo: carico, stato del RAID/array, operazioni interne in corso (rebuild, cache, manutenzioni).',
         'Confronta con i limiti del piano: sui volumi HDD condivisi 40 MB/s e 100 IOPS sostenuti, con picchi fino a 80 MB/s e 200 IOPS. Sono massimi, non valori garantiti.',
         'Se il nodo ha avuto un incidente, dillo con orario e causa: errori XFS e "rcu stall" nella VPS spesso sono I/O in pausa sull\'host.',
-        'Se le prestazioni sono sotto i limiti per giorni, passa il caso a chi gestisce lo storage e valuta lo spostamento su un altro nodo.',
+        'Se le prestazioni restano sotto i limiti, passa il caso a chi gestisce lo storage. Per i volumi HDD niente spostamenti: non c\'è un altro nodo HDD e il servizio chiude il 2 gennaio 2027. Ricordalo e consiglia il backup.',
         'Torna dal cliente con un aggiornamento entro l\'orario promesso, anche se non è ancora risolto.',
       ],
       say: [
         { en: 'Hello [name],\n\nto check the disk speed, please run this test on the affected volume and paste the result here:\n\nfio --name=test --filename=[/data/testfile] --size=1G --rw=write --bs=1M --direct=1 --runtime=60 --time_based\n\nThen delete the test file.', it: 'Ciao [nome],\n\nper controllare la velocità del disco, lancia questo test sul volume interessato e incolla qui il risultato:\n\nfio --name=test --filename=[/data/testfile] --size=1G --rw=write --bs=1M --direct=1 --runtime=60 --time_based\n\nPoi cancella il file di prova.' },
-        { en: 'Hello [name],\n\nthank you for the detailed tests. This morning, between [time] and [time], the host node had a temporary storage incident and I/O was paused for several VPS, including yours. That is what you saw as XFS traces and RCU stall warnings. It is resolved and the disks show no errors.\n\nAs a reminder, on shared HDD storage each volume can reach up to 40 MB/s and 100 IOPS sustained (bursts up to 80 MB/s and 200 IOPS); these are maximums, not guaranteed values.\n\nIf your results stay below that in the next days, reply here with a new test and we will move you to another node.', it: 'Ciao [nome],\n\ngrazie per i test dettagliati. Stamattina, tra le [ora] e le [ora], il nodo ha avuto un problema temporaneo allo storage e l\'I/O di diverse VPS, compresa la tua, è rimasto in pausa. Sono gli errori XFS e gli avvisi "RCU stall" che hai visto. Ora è risolto e i dischi non mostrano errori.\n\nTi ricordo che sullo storage HDD condiviso ogni volume arriva al massimo a 40 MB/s e 100 IOPS sostenuti (picchi fino a 80 MB/s e 200 IOPS): sono massimi, non valori garantiti.\n\nSe nei prossimi giorni resti sotto questi valori, rispondi qui con un nuovo test e ti spostiamo su un altro nodo.' },
+        { en: 'Hello [name],\n\nthank you for the detailed tests. This morning, between [time] and [time], the host node had a temporary storage incident and I/O was paused for several VPS, including yours. That is what you saw as XFS traces and RCU stall warnings. It is resolved and the disks show no errors.\n\nAs a reminder, on shared HDD storage each volume can reach up to 40 MB/s and 100 IOPS sustained (bursts up to 80 MB/s and 200 IOPS); these are maximums, not guaranteed values.\n\nIf your results stay far below that in the next days, reply here with a new test and we will keep working on it.\n\nPlease note: as announced by email, all HDD services will be discontinued on 2 January 2027. Until then the service works normally and we will not modify your data; please back up your volume before that date.', it: 'Ciao [nome],\n\ngrazie per i test dettagliati. Stamattina, tra le [ora] e le [ora], il nodo ha avuto un problema temporaneo allo storage e l\'I/O di diverse VPS, compresa la tua, è rimasto in pausa. Sono gli errori XFS e gli avvisi "RCU stall" che hai visto. Ora è risolto e i dischi non mostrano errori.\n\nTi ricordo che sullo storage HDD condiviso ogni volume arriva al massimo a 40 MB/s e 100 IOPS sostenuti (picchi fino a 80 MB/s e 200 IOPS): sono massimi, non valori garantiti.\n\nSe nei prossimi giorni resti molto sotto questi valori, rispondi qui con un nuovo test e continuiamo a lavorarci.\n\nTi ricordo che, come annunciato via email, tutti i servizi HDD chiudono il 2 gennaio 2027. Fino ad allora il servizio funziona normalmente e non tocchiamo i tuoi dati; fai un backup del volume prima di quella data.' },
       ],
       avoid: [
         'Negare il problema prima di aver guardato il nodo.',
         'Promettere velocità che il piano non garantisce.',
         'Chiudere il ticket mentre il cliente sta ancora mandando test.',
       ],
-      case: { fact: 'Novembre–dicembre 2026: dopo le manutenzioni dei nodi HDD sono arrivati decine di ticket su dischi lenti (pochi MB/s, scritture che non finiscono). Una cache NVMe provata sull\'array non ha funzionato ed è stata tolta.', lesson: 'Con tanti clienti sullo stesso nodo, un annuncio chiaro e una risposta comune evitano decine di ticket.' },
+      case: { fact: 'Dicembre 2026, nodo HDD2: RAM piena e in swap, i due dischi a circa 180 IOPS ciascuno all\'80–99 %. Upgrade RAM il 5 dicembre sera, cache NVMe provata e tolta il 6 mattina, incidente storage il 6 dalle 7:30 alle 9:30. Le risposte migliori del 5–6 dicembre spiegavano il nodo con numeri e orari, rispondevano a ogni domanda del cliente e davano il comando fio per ripetere il test.', lesson: 'Con tanti clienti sullo stesso nodo, spiega cosa succede sul nodo con numeri e orari: i clienti tecnici si calmano quando vedono i dati.' },
       next: [{ to: 'compenso', label: 'Chiede un compenso' }, { to: 'rimborso', label: 'Vuole il rimborso' }],
     },
 
@@ -381,7 +388,7 @@ window.GUIDE = {
       text: 'Controlla in WHMCS data e ora del pagamento e la data dell\'ordine. Le regole sono nei Termini §12 e §13.',
       options: [
         { to: 'rimb-24h', label: 'Ha pagato da meno di 24 ore', hint: 'Rimborso sempre possibile', tone: 'yes', icon: 'clock' },
-        { to: 'rimb-chiuso', label: 'Il servizio lo chiudiamo noi', hint: 'Prodotto dismesso, nodo chiuso', tone: 'maybe', icon: 'server' },
+        { to: 'rimb-chiuso', label: 'Il servizio lo chiudiamo noi', hint: 'Chiusura servizi HDD il 2/1/2027', tone: 'maybe', icon: 'server' },
         { to: 'rimb-recesso', label: 'Consumatore UE entro 14 giorni', hint: 'Recesso: pro rata', tone: 'maybe', icon: 'user' },
         { to: 'rimb-no', label: 'Oltre 24 ore, nessuna eccezione', hint: 'Non ha diritto al rimborso', tone: 'no', icon: 'x' },
       ],
@@ -404,21 +411,24 @@ window.GUIDE = {
     'rimb-chiuso': {
       type: 'tips', kicker: 'Rimborso · servizio chiuso da noi', title: 'Chiudiamo noi il servizio',
       prio: 'normale', dept: 'Invoice & Account',
-      text: 'Termini §13: se terminiamo un servizio per motivi che non dipendono dal cliente, la parte non usata del periodo va come credito sull\'account. Non è un favore: è un suo diritto.',
+      text: 'Caso attuale: tutti i servizi HDD (VPS Storage) chiudono il 2 gennaio 2027 (email del 6 dicembre). Termini §13: se terminiamo noi un servizio, la parte non usata del periodo va come credito sull\'account. Il titolare ha deciso: credito sì, rimborsi in denaro no.',
       steps: [
-        'Calcola i giorni non usati dalla data di chiusura alla scadenza del periodo pagato.',
-        'Aggiungi l\'importo come credito (Clients › Add Credit) con una descrizione chiara.',
-        'Proponi un servizio equivalente su cui usare il credito, se c\'è.',
-        'Se il cliente vuole i soldi indietro invece del credito, o cita la legge dei consumatori, passa il caso al titolare: non rispondere di no da solo.',
+        'Guarda la prossima scadenza del servizio. Se è il 2 gennaio, il servizio semplicemente non si rinnova: nessun addebito, niente da accreditare.',
+        'Se la scadenza è dopo il 2 gennaio, calcola i giorni dal 2 gennaio alla scadenza e aggiungili come credito (Clients › Add Credit) con la descrizione "Chiusura HDD 02/01/2027".',
+        'Ricorda: fino al 2 gennaio il servizio funziona e non tocchiamo i dati; dopo vengono cancellati e non si recuperano. Niente migrazioni: non c\'è un altro nodo HDD.',
+        'Consiglia il backup prima del 2 gennaio e, se serve spazio, i piani VPS su carlhost.com/vps (o un server dedicato per prestazioni garantite).',
+        'Se il cliente vuole i soldi indietro, cita il recesso, la legge dei consumatori o minaccia un chargeback: passa il caso al titolare e non rispondere da solo.',
       ],
       say: [
-        { en: 'Hello [name],\n\nyou are right, and I am sorry for the trouble. Since we are discontinuing [service], the unused part of your period ([days] days, [amount]) has been added to your account credit, as stated in our Terms (section 13). You can use it for any of our services, for example [alternative plan].\n\nIf you prefer a different solution, reply here and I will check it with the management.', it: 'Ciao [nome],\n\nhai ragione, e mi scuso per il disagio. Poiché stiamo dismettendo [servizio], la parte non usata del periodo ([giorni] giorni, [importo]) è stata aggiunta al tuo credito, come previsto dai nostri Termini (punto 13). Puoi usarla per qualsiasi nostro servizio, ad esempio [piano alternativo].\n\nSe preferisci un\'altra soluzione, rispondi qui e la verifico con la direzione.' },
+        { en: 'Hello [name],\n\nthank you for your message, and I am sorry for the trouble. As announced by email, all HDD services will be discontinued on 2 January 2027, and there is no other HDD node, so we cannot migrate or replace the volume.\n\nUntil then your service works normally and we will not modify your data. After that date the data cannot be recovered, so please back up your volume before 2 January.\n\nYour service is paid until [due date]: the remaining [days] days after 2 January ([amount]) have been added to your account as credit, as stated in our Terms (section 13). You can use it for any of our services, for example [plan].', it: 'Ciao [nome],\n\ngrazie per il messaggio e mi dispiace per il disagio. Come annunciato via email, tutti i servizi HDD chiudono il 2 gennaio 2027 e non c\'è un altro nodo HDD, quindi non possiamo migrare o sostituire il volume.\n\nFino ad allora il servizio funziona normalmente e non tocchiamo i tuoi dati. Dopo quella data i dati non si possono recuperare: fai un backup del volume prima del 2 gennaio.\n\nIl servizio è pagato fino al [scadenza]: i [giorni] giorni rimanenti dopo il 2 gennaio ([importo]) sono stati aggiunti al tuo credito, come previsto dai nostri Termini (punto 13). Puoi usarlo per qualsiasi nostro servizio, ad esempio [piano].' },
+        { en: 'Hello [name],\n\nyour service renews on 2 January 2027, the day the HDD services end, so it will simply not be renewed and no further charges will be made. Please back up your data before that date.', it: 'Ciao [nome],\n\nil tuo servizio si rinnova il 2 gennaio 2027, il giorno in cui chiudono i servizi HDD, quindi semplicemente non verrà rinnovato e non ci saranno altri addebiti. Fai un backup dei dati prima di quella data.' },
       ],
       avoid: [
-        'Rispondere "non è possibile, l\'hai accettato al momento dell\'acquisto" quando siamo noi a chiudere il servizio: è contro i nostri stessi Termini.',
-        'Chiudere il ticket subito dopo il no.',
+        'Rispondere solo "non è possibile, l\'hai accettato al momento dell\'acquisto": di\' sempre cosa riceve (il credito) e citare il punto 13 dei Termini.',
+        'Minacce come "any further tickets will be ignored", "legal action" o "we will suspend your account": le decide e le scrive solo il titolare.',
+        'Promettere migrazioni o proroghe dopo il 2 gennaio.',
       ],
-      case: { fact: 'Dicembre 2026: dopo la dismissione di un piano VPS Storage, a diversi clienti è stato risposto che il rimborso "non è possibile" e il ticket è stato chiuso. Un cliente ha riaperto citando i Termini e la data del loro aggiornamento.', lesson: 'Quando chiudiamo un servizio, il credito pro rata va dato subito e per tutti, prima che lo chiedano.' },
+      case: { fact: '6 dicembre 2026: dopo l\'email sulla chiusura dei servizi HDD sono arrivate molte richieste di rimborso. Le risposte che spiegavano data, backup, credito dei giorni rimanenti e alternative hanno chiuso il caso; quelle secche ("rimborso non possibile, ulteriori ticket saranno ignorati") hanno portato a ticket nuovi, più lunghi, con minacce di chargeback.', lesson: 'Stessa decisione, tono diverso: spiega cosa riceve il cliente e lascia le risposte dure al titolare.' },
       next: [{ to: 'difficile', label: 'Il cliente minaccia chargeback o recensioni' }],
     },
     'rimb-recesso': {
@@ -602,7 +612,7 @@ window.GUIDE = {
         'Rispondere a caldo, o rispondere a ogni messaggio del cliente con un messaggio più duro.',
         'Discutere nel ticket di chi ha ragione: porta fatti e regole.',
       ],
-      case: { fact: 'Un cliente a cui era stato risposto "not possible; you agreed to this at the time of purchase. Any further waste of time will not receive a response" ha aperto un nuovo ticket lungo, con citazioni dei Termini e della data del loro aggiornamento.', lesson: 'Una risposta gentile con la regola giusta chiude il caso; una risposta secca lo apre di nuovo, più grande.' },
+      case: { fact: '6 dicembre 2026: un cliente del servizio HDD a cui era stato risposto "not possible; you agreed to this at the time of purchase. Any further waste of time will not receive a response" ha aperto un nuovo ticket con la cronologia dei disservizi giorno per giorno, i Termini citati e la domanda "quanti giorni è stato davvero utilizzabile?". Altri hanno minacciato il chargeback.', lesson: 'Una risposta gentile con la regola giusta chiude il caso; una risposta secca lo apre di nuovo, più grande. Le risposte su minacce e chargeback le dà il titolare.' },
       next: [{ to: 'rimb-chiuso', label: 'È un servizio chiuso da noi' }, { to: 'rimb-no', label: 'Rimborso non dovuto' }],
     },
   },
