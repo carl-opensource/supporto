@@ -1,0 +1,10 @@
+# Credenziali WHMCS: mai nella repo
+.env
+.env.*
+!.env.example
+# Export dei ticket con dati dei clienti: restano solo in locale
+data/
+*.export.json
+__pycache__/
+.wrangler/
+node_modules/
