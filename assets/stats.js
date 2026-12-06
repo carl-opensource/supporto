@@ -1,10 +1,10 @@
 /* Generato da tools/whmcs_stats.py: solo numeri aggregati, nessun dato dei clienti. */
 window.STATS = {
-  "generated": "06/12/2026",
+  "generated": "06/12/2026 22:00",
   "from": "14/11/2026",
-  "to": "06/12/2026",
-  "total": 339,
-  "firstReplyMedianMin": 34,
+  "to": "06/12/2026 20:33",
+  "total": 340,
+  "firstReplyMedianMin": 32,
   "firstReplyP90Hours": 7.0,
   "highNotUrgent": 20,
   "highTotal": 75,
@@ -13,7 +13,7 @@ window.STATS = {
     "offline": 61,
     "compenso": 51,
     "lento": 33,
-    "rimborso": 29,
+    "rimborso": 30,
     "pagamenti": 27,
     "attivazione": 20,
     "rete": 19,
@@ -24,7 +24,7 @@ window.STATS = {
   },
   "departments": {
     "Technical Support": 226,
-    "Invoice & Account": 52,
+    "Invoice & Account": 53,
     "SLA REQUEST": 35,
     "Sales Team": 21,
     "MineCarl Panel": 3,
@@ -32,7 +32,7 @@ window.STATS = {
     "AntiDDoS & Abuse": 1
   },
   "priorities": {
-    "Medium": 147,
+    "Medium": 148,
     "Low": 89,
     "High": 75,
     "Bassa": 28

@@ -139,9 +139,9 @@ def build(tickets: list[dict]) -> dict:
     dates = sorted(t["date"] for t in tickets)
     frt.sort()
     return {
-        "generated": datetime.now().strftime("%d/%m/%Y"),
+        "generated": datetime.now().strftime("%d/%m/%Y %H:%M"),
         "from": parse(dates[0]).strftime("%d/%m/%Y") if dates else "",
-        "to": parse(dates[-1]).strftime("%d/%m/%Y") if dates else "",
+        "to": parse(dates[-1]).strftime("%d/%m/%Y %H:%M") if dates else "",
         "total": len(tickets),
         "firstReplyMedianMin": round(statistics.median(frt)) if frt else None,
         "firstReplyP90Hours": round(frt[int(len(frt) * 0.9)] / 60, 1) if frt else None,
