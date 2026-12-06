@@ -7,7 +7,8 @@ Guida interna per chi gestisce i ticket CarlHost: per ogni tipo di ticket dice c
 ## File
 
 - `index.html`, `assets/app.css`, `assets/app.js`: la guida a domande (navigazione `#/id/id`, ricerca con `/`, tasti 1–9, Backspace per tornare indietro).
-- `assets/guide.js`: **tutti i testi**: casi, procedure, risposte modello, priorità, regole d'oro, regole su rimborsi e SLA. Per cambiare la guida basta modificare questo file.
+- `assets/guide.en.js`: testi in inglese (solo le parole; il resto viene da `guide.js`, unito per id). Pulsante EN/IT in alto, scelta salvata nel browser.
+- `assets/guide.js`: **tutti i testi** in italiano: casi, procedure, risposte modello, priorità, regole d'oro, regole su rimborsi e SLA. Per cambiare la guida basta modificare questo file.
 - `assets/stats.js`: numeri reali dei ticket (solo conteggi e tempi di risposta). Lo genera `tools/whmcs_stats.py`, non va modificato a mano.
 - `assets/theme.js`: tema chiaro/scuro (come in commerciale).
 - `_headers`: intestazioni di sicurezza per Cloudflare Pages (CSP senza domini esterni, `noindex`).

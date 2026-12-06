@@ -290,3 +290,7 @@ p { margin: 0; }
 .p-table td:first-child { border-left: 1px solid var(--border); border-radius: 12px 0 0 12px; white-space: nowrap; }
 .p-table td:last-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; font-family: var(--mono); color: var(--accent); white-space: nowrap; }
 .p-table .prio { margin: 0; padding: 3px 9px; font-size: 12.5px; }
+
+/* ---------- site language button ---------- */
+.lang-btn .lang-code { font: 700 12.5px/1 var(--mono); letter-spacing: .04em; }
+@media (max-width: 640px) { .lang-btn svg { display: none; } }
